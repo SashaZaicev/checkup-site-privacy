@@ -41,8 +41,10 @@
   cookies и имена cookies аналитики; значения не используются для входа,
   не включаются в отчёт и не отправляются разработчику. Cookies
   <code>HttpOnly</code> и значения хранилища сайта при обычной проверке не читаются.</li>
-  <li>По отдельной кнопке «Cookies в чистой сессии» расширение открывает текущую страницу без параметров и фрагмента в новом окне инкогнито. Chrome запрашивает доступ к cookies проверяемого сайта. Для двух снимков расширение читает через API список cookies тестового окна, включая HttpOnly, и использует только имена, домены и пути. Снимки хранятся в памяти расширения до закрытия Chrome и могут быть скопированы или скачаны в составе Markdown-отчёта «Документы и согласия» для этого адреса. Данные не отправляются разработчику.</li>
+  <li>По отдельной кнопке «Cookies в чистой сессии» расширение открывает текущую страницу без параметров и фрагмента в новом окне инкогнито. Chrome запрашивает доступ к cookies проверяемого сайта. Для снимков расширение читает через API список cookies тестового окна, включая HttpOnly, и использует только имена, домены и пути. Снимки хранятся в памяти расширения до закрытия Chrome и могут быть скопированы или скачаны в составе Markdown-отчёта «Документы и согласия» для этого адреса. Данные не отправляются разработчику.</li>
 </ul>
+<p>После смены выбора можно сделать дополнительный снимок. Тест также отмечает наличие ключа, похожего на настройку согласия в <code>localStorage</code> сайта. Имя и значение ключа в отчёт не попадают.</p>
+<p>По отдельной команде проверки очереди Chrome может запросить доступ к сайту. Тогда расширение читает ссылки и абзацы страниц очереди, открытых в обычных вкладках Chrome. При сохранении исходного результата сравнения Checkup хранит в профиле Chrome адреса страниц выборки, идентификаторы замечаний и отметки о полноте отдельно для каждого сайта и типа выборки. Правила перелинковки можно импортировать из TXT или скачать по запросу. Исходный результат можно удалить в «Аудите сайта».</p>
 <h2>Какие сетевые запросы выполняются</h2>
 <ul>
   <li>При открытии окно читает данные текущей вкладки. Кнопка «Проверить ответ сайта»
@@ -134,8 +136,10 @@ locally to audit the selected page, with the network requests described below.</
   identifiers. Only cookie presence and analytics cookie names are used in
   findings; cookie values are not used to sign in, saved in reports or sent to
   the developer. The regular audit does not read HttpOnly cookies or website storage values.</li>
-  <li>When you choose “Cookies in a clean session”, the extension opens the current page without its query or fragment in a new Incognito window. Chrome asks for access to the tested site’s cookies. For the two snapshots the extension reads the test window’s cookies, including HttpOnly, through the Chrome API and uses only names, domains and paths. Snapshots stay in the extension’s memory until Chrome closes and can be copied or downloaded as part of the Documents and consent Markdown report for this address. The data is not sent to the developer.</li>
+  <li>When you choose “Cookies in a clean session”, the extension opens the current page without its query or fragment in a new Incognito window. Chrome asks for access to the tested site’s cookies. For the snapshots, the extension reads the test window’s cookies, including HttpOnly, through the Chrome API and uses only names, domains and paths. Snapshots stay in the extension’s memory until Chrome closes and can be copied or downloaded as part of the Documents and consent Markdown report for this address. The data is not sent to the developer.</li>
 </ul>
+<p>You can take an extra snapshot after changing your choice. The test also notes whether the site's <code>localStorage</code> contains a key that looks like a consent preference. The key name and its value are omitted from the report.</p>
+<p>When you choose to verify the queue, Chrome may ask for site access. The extension then reads links and paragraphs from queued pages open in regular Chrome tabs. Saving a sample baseline retains sampled page URLs, finding identifiers and completion status in the Chrome profile by site and sample type. You can import internal linking rules from TXT or download them on request. You can remove the baseline in Site Audit.</p>
 <h2>Network requests</h2>
 <ul>
   <li>The popup reads the open tab on launch. The “Check site response” button requests the site's
@@ -211,7 +215,9 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 <h2>读取的数据</h2>
 <p>点击扩展图标或使用快捷键后，扩展通过临时权限 <code>activeTab</code> 读取当前网页的网址、HTML、文字、元数据、标题、图片、链接、JSON-LD、微数据和可用的加载指标。网页可能包含个人信息。扩展仅检查您选择的标签页。</p>
 <p>为识别同意机制与分析 Cookie，扩展临时读取 JavaScript 可见的 Cookie 字符串及 localStorage、sessionStorage 的键名。Cookie 字符串可能包含会话标识符。检查仅使用 Cookie 是否存在及分析 Cookie 的名称。扩展不会使用它们登录，也不会在报告中保存 Cookie 值或将其发送给开发者。常规检查不会读取 HttpOnly Cookie 或网站存储中的值。</p>
-<p>选择“在全新会话中检查 Cookie”后，扩展会在新的无痕窗口中打开当前页面，去掉查询参数和片段。Chrome 会请求访问被检测网站的 Cookie。扩展通过 Chrome API 读取测试窗口中的 Cookie（包括 HttpOnly）以获取两次快照，仅使用名称、域名和路径。快照保存在扩展程序的内存中，直至 Chrome 关闭。您可以将快照作为该地址的“文档与同意”Markdown 报告的一部分复制或下载。数据不会发送给开发者。</p>
+<p>选择“在全新会话中检查 Cookie”后，扩展会在新的无痕窗口中打开当前页面，去掉查询参数和片段。Chrome 会请求访问被检测网站的 Cookie。扩展通过 Chrome API 读取测试窗口中的 Cookie（包括 HttpOnly）以获取快照，仅使用名称、域名和路径。快照保存在扩展程序的内存中，直至 Chrome 关闭。您可以将快照作为该地址的“文档与同意”Markdown 报告的一部分复制或下载。数据不会发送给开发者。</p>
+<p>更改选择后，可以再获取一次快照。测试还会记录网站的 <code>localStorage</code> 中是否存在疑似保存同意设置的键。报告不包含键名或键值。</p>
+<p>选择验证队列时，Chrome 可能会请求网站访问权限。扩展会读取普通 Chrome 标签页中已打开的队列页面的链接和段落。保存对比基准后，扩展会按网站和抽查类型在 Chrome 配置文件中保存抽查网址、问题标识和检查完成状态。用户可以从 TXT 文件导入站内链接规则，或按需下载。可在网站审计中删除对比基准。</p>
 <h2>网络请求</h2>
 <p>打开扩展时读取当前标签页。点击“检查网站响应”会请求本站的 /robots.txt、/sitemap.xml 和 /llms.txt，并在当前网址通过过滤器时再次请求该网页。附加按钮可检查规范网址、最多 4 种网址变体、10 个 hreflang 网址、50 个站内网址或同站最多 10 个站点地图文件。网站审计可分别请求两批手动选择的站内网页，每批最多 10 页，不跟随重定向。ARD 检查请求本站两个 /.well-known/ 网址，也不跟随重定向。</p>
 <p>上述请求使用 <code>credentials: omit</code>，不带 Cookie。起始网址与当前站点同源；允许重定向的检查可能由浏览器转向其他来源。点击“加载预览图片”会请求网站图标和 Open Graph 图片，图片也可能来自第三方主机。网站或图片主机可看到您的 IP 地址及常规请求标头。请求不经过开发者的服务器。HTTP 连接未经加密。</p>
