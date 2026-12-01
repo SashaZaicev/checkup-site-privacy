@@ -96,6 +96,8 @@
 локальном хранилище отдельно для каждого сайта. При удалении записи удаляется
 и её журнал.</p>
 <h2>Передача данных и внешние ссылки</h2>
+<p>По кнопке экспорта Checkup сохраняет корректные блоки JSON-LD текущей страницы в локальный JSON-файл. Файл может содержать персональные данные из разметки. Checkup не отправляет файл разработчику или сервису проверки.</p>
+<p>Ссылки на Google Rich Results Test, Schema.org Validator, Meta Sharing Debugger и LinkedIn Post Inspector открывают внешние сервисы без подстановки адреса проверяемой страницы и без передачи разметки. Если вы сами вводите URL или вставляете разметку, сервис обрабатывает их по своей политике.</p>
 <p>Отчёты не отправляются разработчику или сервисам аналитики, не продаются и
 не используются для персонализации рекламы. «Скопировать для задачи» по вашему
 действию помещает текст только в буфер обмена; вы решаете, куда его вставить.
@@ -188,6 +190,8 @@ records the time, previous status, and new status for each change. The queue
 uses the same local storage and is separate for each site. Removing an entry
 also removes its history.</p>
 <h2>Sharing and external links</h2>
+<p>When you choose to export JSON-LD, Checkup saves the well-formed blocks from the current page to a local JSON file. The file may contain personal data from the markup. Checkup does not send the file to the developer or a validation service.</p>
+<p>Links to Google Rich Results Test, Schema.org Validator, Meta Sharing Debugger and LinkedIn Post Inspector open external services without pre-filling the audited page URL or passing its markup. If you enter a URL or paste markup yourself, the service processes it under its own policy.</p>
 <p>Reports are not sent to the developer or analytics providers, sold or used for
 personalized advertising. “Copy for a task” writes report text to your clipboard
 only at your request; you control where you paste it. “Download the report” saves
@@ -232,6 +236,8 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 <p>点击“为本站保存规则”后，扩展会按网站来源在自己的 <code>localStorage</code> 中保存站内链接规则（短语和目标网址）。点击“保存以便验证”会保存源网址（含查询参数，不含片段）、锚文本、目标网址、标题、段落编号与指纹、锚文本位置和简短的上下文。验证在当前标签页读取链接。这些记录留在您的 Chrome 配置文件中，不会发送至服务器。您可在链接和语言分类中删除规则和已保存的建议。</p>
 <p>将页面添加到文章队列后，扩展会保存其网址（含查询参数，不含片段）、标题和所选状态。您也可以设置并保存内容类型。状态记录包含变更时间、原状态和新状态。每个网站的队列分别保存在同一扩展本地存储中。移除队列条目时也会删除其状态记录。</p>
 <h2>分享与外部链接</h2>
+<p>选择导出 JSON-LD 时，Checkup 会将当前网页中格式正确的区块保存到本地 JSON 文件。文件可能包含网页标记中的个人信息。Checkup 不会把文件发送给开发者或验证服务。</p>
+<p>Google 富媒体搜索结果测试、Schema.org Validator、Meta Sharing Debugger 和 LinkedIn Post Inspector 的链接会打开外部服务，不会预填正在审核的网址，也不会传输网页标记。如果您自行输入网址或粘贴标记，外部服务会按其自身的政策处理这些数据。</p>
 <p>仅在您操作时，扩展才会复制任务或提示词到剪贴板，或将报告及 Markdown 文件下载到设备。您决定是否分享。报告不会发送给开发者或分析服务，也不会被出售或用于个性化广告。作者的服务推广可通过“×”隐藏，此选择保存在本地。仅在点击时打开 Telegram 链接，链接不含被检查的网址；自行发送的消息受 Telegram 政策约束。</p>
 <p>扩展使用 Google API 信息时遵守<a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener noreferrer">Chrome 网上应用店用户数据政策</a>及其有限使用要求。数据仅用于展示所选网页的报告，不会转交第三方、出售或用于个性化广告及信用评估。除非您主动将报告提供给作者，否则不会由人工阅读。</p>
 <h2>联系方式</h2><p>隐私问题请通过 Telegram 联系 <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZaitsau</a>。</p>
