@@ -57,9 +57,9 @@
   проверенных страниц. Эти запросы выполняются без перехода по редиректам.
   Проверка каталога ARD по кнопке запрашивает два адреса <code>/.well-known/</code>
   на том же сайте без перехода по редиректам.
-  Запросы используют <code>credentials: omit</code>, без cookies. Начальные
-  адреса проверяются на совпадение origin; редирект может вести на другой
-  адрес, если браузер разрешает переход.</li>
+  Эти проверки используют <code>credentials: omit</code>, без cookies, и проверяют
+  адреса на совпадение origin. При HTTP-редиректе запрос к следующему адресу
+  возможен только в отдельной проверке «Цепочка редиректов».</li>
   <li>Кнопка «Загрузить картинки превью» запрашивает иконку сайта и <code>og:image</code> для превью и проверки размеров. Они могут
   находиться на стороннем сервере. Сайт или сервер изображений видит ваш
   IP-адрес и обычные сетевые заголовки браузера. Запросы не проходят через
@@ -98,6 +98,7 @@
 локальном хранилище отдельно для каждого сайта. При удалении записи удаляется
 и её журнал.</p>
 <h2>Передача данных и внешние ссылки</h2>
+<p>Режим «Для передачи» включён по умолчанию. При сохранении CSV, JSON и Markdown или копировании текста он убирает параметры и фрагменты распознанных URL. Опция «Скрыть пути URL» также убирает путь. Если отключить режим, экспорт может содержать исходные адреса. Текст отчёта может содержать личные данные из содержимого страницы. Просмотрите его перед отправкой.</p>
 <p>По кнопке экспорта Checkup сохраняет корректные блоки JSON-LD текущей страницы в локальный JSON-файл. Файл может содержать персональные данные из разметки. Checkup не отправляет файл разработчику или сервису проверки.</p>
 <p>Ссылки на Google Rich Results Test, Schema.org Validator, Meta Sharing Debugger и LinkedIn Post Inspector открывают внешние сервисы без подстановки адреса проверяемой страницы и без передачи разметки. Если вы сами вводите URL или вставляете разметку, сервис обрабатывает их по своей политике.</p>
 <p>Отчёты не отправляются разработчику или сервисам аналитики, не продаются и
@@ -154,8 +155,8 @@ locally to audit the selected page, with the network requests described below.</
   and up to 10 more links manually selected from checked pages. These requests do not
   follow redirects. The ARD check
   requests two <code>/.well-known/</code> URLs on the same site without following redirects. These requests
-  use <code>credentials: omit</code>, without cookies. Initial URLs are same-origin;
-  redirects may contact another origin if the browser permits it.</li>
+  use <code>credentials: omit</code>, without cookies, and check URLs against the current origin.
+  An HTTP redirect can be followed only in the separate Redirect chain check.</li>
   <li>The “Load preview images” button requests the site's favicon and Open Graph image for previews and size checks. These images may be hosted
   by a third party. The website or image host sees your IP address and normal
   browser request headers. Requests do not pass through a developer server.
@@ -194,6 +195,7 @@ records the time, previous status, and new status for each change. The queue
 uses the same local storage and is separate for each site. Removing an entry
 also removes its history.</p>
 <h2>Sharing and external links</h2>
+<p>For sharing mode is on by default. When you save CSV, JSON or Markdown or copy text, it removes query strings and fragments from recognized URLs. Hide URL paths also removes the path. Turning the mode off can retain original addresses in the export. Report text can contain personal data from the page. Review it before sharing.</p>
 <p>When you choose to export JSON-LD, Checkup saves the well-formed blocks from the current page to a local JSON file. The file may contain personal data from the markup. Checkup does not send the file to the developer or a validation service.</p>
 <p>Links to Google Rich Results Test, Schema.org Validator, Meta Sharing Debugger and LinkedIn Post Inspector open external services without pre-filling the audited page URL or passing its markup. If you enter a URL or paste markup yourself, the service processes it under its own policy.</p>
 <p>Reports are not sent to the developer or analytics providers, sold or used for
@@ -228,7 +230,7 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 <p>选择验证队列时，Chrome 可能会请求网站访问权限。扩展会读取普通 Chrome 标签页中已打开的队列页面的链接和段落。保存对比基准后，扩展会按网站和抽查类型在 Chrome 配置文件中保存抽查网址、问题标识和检查完成状态。用户可以从 TXT 文件导入站内链接规则，或按需下载。可在网站审计中删除对比基准。</p>
 <h2>网络请求</h2>
 <p>打开扩展时读取当前标签页。点击“检查网站响应”会请求本站的 /robots.txt、/sitemap.xml 和 /llms.txt，并在当前网址通过过滤器时再次请求该网页。附加按钮可检查规范网址、最多 4 种网址变体、10 个 hreflang 网址、50 个站内网址或同站最多 10 个站点地图文件。网站审计可分别请求两批手动选择的站内网页，每批最多 10 页，不跟随重定向。ARD 检查请求本站两个 /.well-known/ 网址，也不跟随重定向。</p>
-<p>上述请求使用 <code>credentials: omit</code>，不带 Cookie。起始网址与当前站点同源；允许重定向的检查可能由浏览器转向其他来源。点击“加载预览图片”会请求网站图标和 Open Graph 图片，图片也可能来自第三方主机。网站或图片主机可看到您的 IP 地址及常规请求标头。请求不经过开发者的服务器。HTTP 连接未经加密。</p>
+<p>上述请求使用 <code>credentials: omit</code>，不带 Cookie，并且只检查与当前站点同源的网址。只有单独启动「重定向链」检查时才会跟随 HTTP 重定向。点击“加载预览图片”会请求网站图标和 Open Graph 图片，图片也可能来自第三方主机。网站或图片主机可看到您的 IP 地址及常规请求标头。请求不经过开发者的服务器。HTTP 连接未经加密。</p>
 <p>“修改前后对比”中的“重新检查”和“重新检查全部”按钮会再次读取当前页面，或仅请求相应检查所需的资源。请求遵循上述规则。</p>
 <h2>存储与删除</h2>
 <p>扩展在本地按网站来源（协议、主机和端口）保存所选的网站抽查项目。选择全部检查项会清除此设置。保存的对比基准包含重复项分组中的网址和元数据检查的覆盖范围，其中不含 title 和 meta description 的文本。</p>
@@ -242,6 +244,7 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 <p>点击“为本站保存规则”后，扩展会按网站来源在自己的 <code>localStorage</code> 中保存站内链接规则（短语和目标网址）。点击“保存以便验证”会保存源网址（含查询参数，不含片段）、锚文本、目标网址、标题、段落编号与指纹、锚文本位置和简短的上下文。验证在当前标签页读取链接。这些记录留在您的 Chrome 配置文件中，不会发送至服务器。您可在链接和语言分类中删除规则和已保存的建议。</p>
 <p>将页面添加到文章队列后，扩展会保存其网址（含查询参数，不含片段）、标题和所选状态。您也可以设置并保存内容类型。状态记录包含变更时间、原状态和新状态。每个网站的队列分别保存在同一扩展本地存储中。移除队列条目时也会删除其状态记录。</p>
 <h2>分享与外部链接</h2>
+<p>「用于分享」模式默认开启。保存 CSV、JSON、Markdown 或复制文本时，扩展会移除可识别网址中的查询参数和片段。「隐藏网址路径」还会移除路径。关闭该模式后，导出的内容可能包含原始网址。报告文字可能包含网页中的个人信息，请在分享前检查。</p>
 <p>选择导出 JSON-LD 时，Checkup 会将当前网页中格式正确的区块保存到本地 JSON 文件。文件可能包含网页标记中的个人信息。Checkup 不会把文件发送给开发者或验证服务。</p>
 <p>Google 富媒体搜索结果测试、Schema.org Validator、Meta Sharing Debugger 和 LinkedIn Post Inspector 的链接会打开外部服务，不会预填正在审核的网址，也不会传输网页标记。如果您自行输入网址或粘贴标记，外部服务会按其自身的政策处理这些数据。</p>
 <p>仅在您操作时，扩展才会复制任务或提示词到剪贴板，或将报告及 Markdown 文件下载到设备。您决定是否分享。报告不会发送给开发者或分析服务，也不会被出售或用于个性化广告。作者的服务推广可通过“×”隐藏，此选择保存在本地。仅在点击时打开 Telegram 链接，链接不含被检查的网址；自行发送的消息受 Telegram 政策约束。</p>
