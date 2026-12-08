@@ -23,7 +23,7 @@
 <main>
 <section id="ru" lang="ru">
 <h1>Политика конфиденциальности</h1>
-<p class="date">«Чекап сайта — SEO-проверка страницы» · Обновлено 7 декабря 2026 года</p>
+<p class="date">«Чекап сайта — SEO-проверка страницы» · Обновлено 8 декабря 2026 года</p>
 <p>У расширения нет собственного сервера для приёма отчётов, аналитики и трекеров.
 Адрес и содержимое проверяемой страницы не отправляются разработчику. Данные
 обрабатываются локально для аудита, с сетевыми обращениями, перечисленными ниже.</p>
@@ -64,6 +64,12 @@
   находиться на стороннем сервере. Сайт или сервер изображений видит ваш
   IP-адрес и обычные сетевые заголовки браузера. Запросы не проходят через
   сервер разработчика. Обращения к страницам и ресурсам по HTTP не зашифрованы.</li>
+  <li>Для превью X Checkup считывает теги Twitter Card и Open Graph из открытой страницы.
+  Картинка X загружается только по отдельной кнопке в этой вкладке. Источник картинки —
+  <code>twitter:image</code> или <code>og:image</code>, если в Twitter Card картинки нет.
+  Chrome запрашивает картинку напрямую у указанного сервера, в том числе стороннего,
+  без заголовка <code>Referer</code>. Сервер видит IP-адрес и обычные сетевые заголовки.
+  Запрос не проходит через сервер разработчика.</li>
   <li>Кнопки «Перепроверить» и «Перепроверить всё» в разделе «До и после»
   повторно читают открытую страницу или запрашивают только нужные ресурсы. К запросам
   применяются те же правила, что описаны выше.</li>
@@ -118,7 +124,7 @@
 </section>
 <section id="en" lang="en">
 <h1>Privacy policy</h1>
-<p class="date">Checkup — SEO Page Check · Updated December 7, 2026</p>
+<p class="date">Checkup — SEO Page Check · Updated December 8, 2026</p>
 <p>Checkup has no server that receives audit reports, analytics or tracking.
 The developer does not receive the checked page URL or content. Data is processed
 locally to audit the selected page, with the network requests described below.</p>
@@ -155,6 +161,12 @@ locally to audit the selected page, with the network requests described below.</
   by a third party. The website or image host sees your IP address and normal
   browser request headers. Requests do not pass through a developer server.
   HTTP pages and resources use an unencrypted connection.</li>
+  <li>For the X preview, Checkup reads Twitter Card and Open Graph tags from the open page.
+  The X image loads only when you click the dedicated button in that tab. The image
+  comes from <code>twitter:image</code>, with <code>og:image</code> as a fallback if
+  Twitter Card has no image. Chrome requests the image directly from its host, which
+  may be a third party, without a <code>Referer</code> header. The host sees your IP
+  address and normal browser request headers. The request does not go through a developer server.</li>
   <li>The “Check again” and “Recheck all” buttons in Before and after read
   the open page again or request only the resources needed. The same request rules
   described above apply.</li>
