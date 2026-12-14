@@ -23,7 +23,7 @@
 <main>
 <section id="ru" lang="ru">
 <h1>Политика конфиденциальности</h1>
-<p class="date">«Чекап сайта — SEO-проверка страницы» · Обновлено 8 декабря 2026 года</p>
+<p class="date">«Чекап сайта — SEO-проверка страницы» · Обновлено 14 декабря 2026 года</p>
 <p>У расширения нет собственного сервера для приёма отчётов, аналитики и трекеров.
 Адрес и содержимое проверяемой страницы не отправляются разработчику. Данные
 обрабатываются локально для аудита, с сетевыми обращениями, перечисленными ниже.</p>
@@ -45,6 +45,8 @@
 </ul>
 <p>После смены выбора можно сделать дополнительный снимок. Тест также отмечает наличие ключа, похожего на настройку согласия в <code>localStorage</code> сайта. Имя и значение ключа в отчёт не попадают.</p>
 <p>По отдельной команде проверки очереди Chrome может запросить доступ к сайту. Тогда расширение читает ссылки и абзацы страниц очереди, открытых в обычных вкладках Chrome. При сохранении исходного результата сравнения Checkup хранит в профиле Chrome адреса страниц выборки, идентификаторы замечаний и отметки о полноте отдельно для каждого сайта и типа выборки. Правила перелинковки можно импортировать из TXT или скачать по запросу. Исходный результат можно удалить в «Аудите сайта».</p>
+<p>Checkup локально сравнивает названия организаций и адреса в JSON-LD на выбранных страницах и сверяет телефоны с текстом страницы, подвалом и ссылками tel:. Для анализа перелинковки он группирует повторяющиеся анкоры по странице, блоку и целевому адресу. Эти проверки используют уже полученные данные. В Markdown-отчёте о расхождениях режим «Для передачи» заменяет идентификаторы @id организаций и адресов условными метками. Полный экспорт сохраняет идентификаторы. В обоих режимах могут остаться имена, названия, телефоны, адреса и тексты ссылок. Проверьте файл перед отправкой.</p>
+
 <h2>Какие сетевые запросы выполняются</h2>
 <ul>
   <li>При открытии окно читает данные текущей вкладки. Кнопка «Проверить ответ сайта»
@@ -124,7 +126,7 @@
 </section>
 <section id="en" lang="en">
 <h1>Privacy policy</h1>
-<p class="date">Checkup — SEO Page Check · Updated December 8, 2026</p>
+<p class="date">Checkup — SEO Page Check · Updated December 14, 2026</p>
 <p>Checkup has no server that receives audit reports, analytics or tracking.
 The developer does not receive the checked page URL or content. Data is processed
 locally to audit the selected page, with the network requests described below.</p>
@@ -145,6 +147,8 @@ locally to audit the selected page, with the network requests described below.</
 </ul>
 <p>You can take an extra snapshot after changing your choice. The test also notes whether the site's <code>localStorage</code> contains a key that looks like a consent preference. The key name and its value are omitted from the report.</p>
 <p>When you choose to verify the queue, Chrome may ask for site access. The extension then reads links and paragraphs from queued pages open in regular Chrome tabs. Saving a sample baseline retains sampled page URLs, finding identifiers and completion status in the Chrome profile by site and sample type. You can import internal linking rules from TXT or download them on request. You can remove the baseline in Site Audit.</p>
+<p>Checkup locally compares organization names and addresses in JSON-LD across selected pages and checks phone numbers against page text, the footer and tel: links. It groups repeated link text by source page, section and destination using data already retrieved. In the shareable Markdown consistency report, labels replace organization and address @id values. Full export retains these identifiers. Both modes may include names, phone numbers, addresses and link text. Review the file before sharing.</p>
+
 <h2>Network requests</h2>
 <ul>
   <li>The popup reads the open tab on launch. The “Check site response” button requests the site's
@@ -220,7 +224,7 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 </section>
 <section id="zh-CN" lang="zh-CN">
 <h1>隐私政策</h1>
-<p class="date">Checkup 网页 SEO 检查 · 2026 年 12 月 7 日</p>
+<p class="date">Checkup 网页 SEO 检查 · 2026 年 12 月 14 日</p>
 <p>扩展在本地检查所选网页。开发者不接收报告、网页网址或内容，也不运营用于收集报告、跟踪或分析的服务器。</p>
 <h2>读取的数据</h2>
 <p>点击扩展图标或使用快捷键后，扩展通过临时权限 <code>activeTab</code> 读取当前网页的网址、HTML、文字、元数据、标题、图片、链接、JSON-LD、微数据和可用的加载指标。网页可能包含个人信息。扩展仅检查您选择的标签页。</p>
@@ -228,6 +232,8 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 <p>选择“在全新会话中检查 Cookie”后，扩展会在新的无痕窗口中打开当前页面，去掉查询参数和片段。Chrome 会请求访问被检测网站的 Cookie。扩展通过 Chrome API 读取测试窗口中的 Cookie（包括 HttpOnly）以获取快照，仅保存名称、域名、路径和到期时间。拒绝和同意分别在独立的全新无痕会话中测试。每次会话都可以在横幅上作出选择前后分别获取快照。表格与 Markdown 报告会显示每次会话中选择后新增和消失的 Cookie。重新运行一个场景会保留另一个场景的结果。表格包含来自本地词典的用途说明，可下载为不含 Cookie 值的 CSV 文件。快照保存在扩展程序的内存中，直至 Chrome 关闭。您可以将快照作为该地址的“文档与同意”Markdown 报告的一部分复制或下载。数据不会发送给开发者。</p>
 <p>更改选择后，可以再获取一次快照。测试还会记录网站的 <code>localStorage</code> 中是否存在疑似保存同意设置的键。报告不包含键名或键值。</p>
 <p>选择验证队列时，Chrome 可能会请求网站访问权限。扩展会读取普通 Chrome 标签页中已打开的队列页面的链接和段落。保存对比基准后，扩展会按网站和抽查类型在 Chrome 配置文件中保存抽查网址、问题标识和检查完成状态。用户可以从 TXT 文件导入站内链接规则，或按需下载。可在网站审计中删除对比基准。</p>
+<p>Checkup 在本地比较所选网页 JSON-LD 中的组织名称和地址，并逐一核对网页文字、页脚和 tel: 链接中的电话号码。它使用已获取的数据，按来源页、页面区域和目标网址对重复的锚文本分组。共享版 Markdown 一致性报告用标签替换组织和地址的 @id，完整版保留这些标识符。两种模式都可能包含姓名、组织名称、电话号码、地址和链接文字。分享前请检查文件。</p>
+
 <h2>网络请求</h2>
 <p>打开扩展时读取当前标签页。点击“检查网站响应”会请求本站的 /robots.txt、/sitemap.xml 和 /llms.txt，并在当前网址通过过滤器时再次请求该网页。附加按钮可检查规范网址、最多 4 种网址变体、10 个 hreflang 网址、50 个站内网址或同站最多 10 个站点地图文件。网站审计可分别请求两批手动选择的站内网页，每批最多 10 页，不跟随重定向。ARD 检查请求本站两个 /.well-known/ 网址，也不跟随重定向。</p>
 <p>上述请求使用 <code>credentials: omit</code>，不带 Cookie，并且只检查与当前站点同源的网址。只有单独启动「重定向链」检查时才会跟随 HTTP 重定向。点击“加载预览图片”会请求网站图标和 Open Graph 图片，图片也可能来自第三方主机。网站或图片主机可看到您的 IP 地址及常规请求标头。请求不经过开发者的服务器。HTTP 连接未经加密。</p>
