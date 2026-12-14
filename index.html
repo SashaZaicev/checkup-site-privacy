@@ -47,6 +47,9 @@
 <p>По отдельной команде проверки очереди Chrome может запросить доступ к сайту. Тогда расширение читает ссылки и абзацы страниц очереди, открытых в обычных вкладках Chrome. При сохранении исходного результата сравнения Checkup хранит в профиле Chrome адреса страниц выборки, идентификаторы замечаний и отметки о полноте отдельно для каждого сайта и типа выборки. Правила перелинковки можно импортировать из TXT или скачать по запросу. Исходный результат можно удалить в «Аудите сайта».</p>
 <p>Checkup локально сравнивает названия организаций и адреса в JSON-LD на выбранных страницах и сверяет телефоны с текстом страницы, подвалом и ссылками tel:. Для анализа перелинковки он группирует повторяющиеся анкоры по странице, блоку и целевому адресу. Эти проверки используют уже полученные данные. В Markdown-отчёте о расхождениях режим «Для передачи» заменяет идентификаторы @id организаций и адресов условными метками. Полный экспорт сохраняет идентификаторы. В обоих режимах могут остаться имена, названия, телефоны, адреса и тексты ссылок. Проверьте файл перед отправкой.</p>
 
+<p>При сохранении сравнения «Аудита сайта» Checkup локально записывает URL выборки, признак полноты проверки, названия полей с расхождениями и связанные URL, в том числе для ссылок на редиректы. Эта часть сравнения не хранит исходные номера телефонов. Входящие ссылки группируются по источнику, месту и цели в пределах выборки.</p>
+<p>В режиме «Для передачи» можно отдельно включить скрытие распознанных контактов при копировании и скачивании Markdown. Checkup локально заменяет телефоны, email и известные строки улиц из разметки метками в пределах одного текста. По умолчанию эта опция выключена. При полном экспорте она не применяется. Имена, города, индексы и нераспознанные контакты могут остаться. Перед передачей проверьте результат.</p>
+
 <h2>Какие сетевые запросы выполняются</h2>
 <ul>
   <li>При открытии окно читает данные текущей вкладки. Кнопка «Проверить ответ сайта»
@@ -149,6 +152,9 @@ locally to audit the selected page, with the network requests described below.</
 <p>When you choose to verify the queue, Chrome may ask for site access. The extension then reads links and paragraphs from queued pages open in regular Chrome tabs. Saving a sample baseline retains sampled page URLs, finding identifiers and completion status in the Chrome profile by site and sample type. You can import internal linking rules from TXT or download them on request. You can remove the baseline in Site Audit.</p>
 <p>Checkup locally compares organization names and addresses in JSON-LD across selected pages and checks phone numbers against page text, the footer and tel: links. It groups repeated link text by source page, section and destination using data already retrieved. In the shareable Markdown consistency report, labels replace organization and address @id values. Full export retains these identifiers. Both modes may include names, phone numbers, addresses and link text. Review the file before sharing.</p>
 
+<p>When you save a Site Audit comparison, Checkup locally records the sampled URLs, whether coverage was complete, the names of conflicting fields and related URLs, including links to redirects. This part of the comparison does not store raw phone numbers. Incoming links are grouped by source, location and destination within the sample.</p>
+<p>In sharing mode, you can separately enable contact masking when copying or downloading Markdown. Checkup locally replaces detected phone numbers, email addresses and known street lines from structured data with labels within each text. This option is off by default and does not apply to full exports. Names, cities, postal codes and unrecognized contacts may remain. Review the result before sharing.</p>
+
 <h2>Network requests</h2>
 <ul>
   <li>The popup reads the open tab on launch. The “Check site response” button requests the site's
@@ -233,6 +239,9 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 <p>更改选择后，可以再获取一次快照。测试还会记录网站的 <code>localStorage</code> 中是否存在疑似保存同意设置的键。报告不包含键名或键值。</p>
 <p>选择验证队列时，Chrome 可能会请求网站访问权限。扩展会读取普通 Chrome 标签页中已打开的队列页面的链接和段落。保存对比基准后，扩展会按网站和抽查类型在 Chrome 配置文件中保存抽查网址、问题标识和检查完成状态。用户可以从 TXT 文件导入站内链接规则，或按需下载。可在网站审计中删除对比基准。</p>
 <p>Checkup 在本地比较所选网页 JSON-LD 中的组织名称和地址，并逐一核对网页文字、页脚和 tel: 链接中的电话号码。它使用已获取的数据，按来源页、页面区域和目标网址对重复的锚文本分组。共享版 Markdown 一致性报告用标签替换组织和地址的 @id，完整版保留这些标识符。两种模式都可能包含姓名、组织名称、电话号码、地址和链接文字。分享前请检查文件。</p>
+
+<p>保存网站审核对比时，Checkup 会在本地记录样本网址、检查是否完整、存在差异的字段名称和相关网址，包括指向重定向网址的链接。这部分对比数据不保存原始电话号码。入站链接按样本中的来源页、位置和目标网址分组。</p>
+<p>在分享模式下，复制或下载 Markdown 时可单独启用联系方式隐藏功能。Checkup 在本地将识别出的电话号码、电子邮箱和结构化数据中已知的街道地址替换为本文内的标签。此选项默认关闭，完整导出时不生效。姓名、城市、邮政编码和未识别的联系方式仍可能保留。分享前请检查结果。</p>
 
 <h2>网络请求</h2>
 <p>打开扩展时读取当前标签页。点击“检查网站响应”会请求本站的 /robots.txt、/sitemap.xml 和 /llms.txt，并在当前网址通过过滤器时再次请求该网页。附加按钮可检查规范网址、最多 4 种网址变体、10 个 hreflang 网址、50 个站内网址或同站最多 10 个站点地图文件。网站审计可分别请求两批手动选择的站内网页，每批最多 10 页，不跟随重定向。ARD 检查请求本站两个 /.well-known/ 网址，也不跟随重定向。</p>
