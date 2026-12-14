@@ -50,6 +50,9 @@
 <p>При сохранении сравнения «Аудита сайта» Checkup локально записывает URL выборки, признак полноты проверки, названия полей с расхождениями и связанные URL, в том числе для ссылок на редиректы. Эта часть сравнения не хранит исходные номера телефонов. Входящие ссылки группируются по источнику, месту и цели в пределах выборки.</p>
 <p>В режиме «Для передачи» можно отдельно включить скрытие распознанных контактов при копировании и скачивании Markdown. Checkup локально заменяет телефоны, email и известные строки улиц из разметки метками в пределах одного текста. По умолчанию эта опция выключена. При полном экспорте она не применяется. Имена, города, индексы и нераспознанные контакты могут остаться. Перед передачей проверьте результат.</p>
 
+<p>Для проверки «Готовность к ИИ-агентам» Checkup локально читает атрибуты toolname и tooldescription форм открытой страницы. Если Chrome предоставляет document.modelContext.getTools(), расширение проверяет имена и описания доступных инструментов WebMCP и базовую структуру их входных схем. Эта проверка не читает введённые значения полей, не отправляет формы и не запускает инструменты. В результат попадают счётчики, номера элементов и статусы. Имена, описания и схемы инструментов в отчёт не включаются.</p>
+<p>Только по кнопке проверки ARD расширение запрашивает /.well-known/ard.json и /.well-known/ai-catalog.json на текущем сайте. Markdown-отчёт содержит URL страницы и результаты проверок. Отчёт и промпты формируются локально. Checkup не отправляет их ИИ-сервисам. При копировании или скачивании действуют выбранные настройки экспорта.</p>
+
 <h2>Какие сетевые запросы выполняются</h2>
 <ul>
   <li>При открытии окно читает данные текущей вкладки. Кнопка «Проверить ответ сайта»
@@ -155,6 +158,9 @@ locally to audit the selected page, with the network requests described below.</
 <p>When you save a Site Audit comparison, Checkup locally records the sampled URLs, whether coverage was complete, the names of conflicting fields and related URLs, including links to redirects. This part of the comparison does not store raw phone numbers. Incoming links are grouped by source, location and destination within the sample.</p>
 <p>In sharing mode, you can separately enable contact masking when copying or downloading Markdown. Checkup locally replaces detected phone numbers, email addresses and known street lines from structured data with labels within each text. This option is off by default and does not apply to full exports. Names, cities, postal codes and unrecognized contacts may remain. Review the result before sharing.</p>
 
+<p>For AI agent readiness, Checkup reads the toolname and tooldescription attributes of forms on the open page locally. When Chrome provides document.modelContext.getTools(), Checkup inspects the names and descriptions of available WebMCP tools and the basic structure of their input schemas. This check does not read values entered in forms, submit forms or run tools. Results include counts, item numbers and statuses. Tool names, descriptions and schemas are omitted from the report.</p>
+<p>Only when you click the ARD check does Checkup request /.well-known/ard.json and /.well-known/ai-catalog.json from the current site. The Markdown report includes the page URL and check results. Checkup creates the report and prompts locally and does not send them to AI services. Your export settings apply when you copy or download them.</p>
+
 <h2>Network requests</h2>
 <ul>
   <li>The popup reads the open tab on launch. The “Check site response” button requests the site's
@@ -242,6 +248,9 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 
 <p>保存网站审核对比时，Checkup 会在本地记录样本网址、检查是否完整、存在差异的字段名称和相关网址，包括指向重定向网址的链接。这部分对比数据不保存原始电话号码。入站链接按样本中的来源页、位置和目标网址分组。</p>
 <p>在分享模式下，复制或下载 Markdown 时可单独启用联系方式隐藏功能。Checkup 在本地将识别出的电话号码、电子邮箱和结构化数据中已知的街道地址替换为本文内的标签。此选项默认关闭，完整导出时不生效。姓名、城市、邮政编码和未识别的联系方式仍可能保留。分享前请检查结果。</p>
+
+<p>检查 AI 智能体就绪度时，Checkup 在本地读取当前页面表单的 toolname 和 tooldescription 属性。如果 Chrome 提供 document.modelContext.getTools()，扩展会检查可用 WebMCP 工具的名称、描述及输入架构的基本结构。此检查不会读取用户填写的字段值、提交表单或运行工具。结果包含计数、项目编号和状态。报告不包含工具名称、描述或架构。</p>
+<p>只有点击 ARD 检查按钮时，扩展才会向当前网站请求 /.well-known/ard.json 和 /.well-known/ai-catalog.json。Markdown 报告包含页面网址和检查结果。报告和提示词均在本地生成，Checkup 不会将其发送给 AI 服务。复制或下载时会应用所选导出设置。</p>
 
 <h2>网络请求</h2>
 <p>打开扩展时读取当前标签页。点击“检查网站响应”会请求本站的 /robots.txt、/sitemap.xml 和 /llms.txt，并在当前网址通过过滤器时再次请求该网页。附加按钮可检查规范网址、最多 4 种网址变体、10 个 hreflang 网址、50 个站内网址或同站最多 10 个站点地图文件。网站审计可分别请求两批手动选择的站内网页，每批最多 10 页，不跟随重定向。ARD 检查请求本站两个 /.well-known/ 网址，也不跟随重定向。</p>
