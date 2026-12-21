@@ -86,6 +86,10 @@
   применяются те же правила, что описаны выше.</li>
 </ul>
 <h2>Хранение и удаление</h2>
+<h3>Обход, снимки страниц и отчёты</h3>
+<p>Если включить сохранение обхода, расширение хранит в <code>chrome.storage.local</code> адрес исходной страницы, очередь URL, исключения, результаты, метатеги, счётчики и время ожидания. После перезапуска откройте тот же URL и нажмите «Продолжить». Очередь можно удалить сбросом обхода или очисткой сравнений сайта. По отдельной команде расширение повторно запрашивает выбранную страницу и читает до 2 МиБ. Для боковой панели в хранилище сеанса сохраняются идентификатор вкладки, адрес без параметров и фрагмента и язык.</p>
+<p>Для ручного сравнения можно локально сохранить до десяти снимков открытых страниц на сайт, включая путь без параметров, дату, title, description, H1, canonical, директивы robots и счётчики элементов. Снимки удаляются по одному либо вместе с данными сравнений сайта. Фоновая проверка по расписанию не выполняется.</p>
+<p>Отчёты Markdown и XLSX и версия для печати в PDF создаются локально. Для открытия печатной версии данные отчёта, контакты, цвет и логотип передаются через хранилище сеанса и удаляются из него при чтении. По выбору пользователя оформление сохраняется в локальном хранилище расширения до удаления в разделе отчётов. Логотип и контакты выводятся без маскирования. Резервная копия JSON содержит названия проектов и историю аудитов с адресами страниц без маскирования. Импорт восстанавливает только новые сайты и не запускает запросы. Храните скачанные файлы в безопасном месте.</p>
 <h3>Мои проекты</h3>
 <p>По вашей команде Checkup сохраняет проект в <code>localStorage</code> расширения в текущем профиле Chrome. Сайт определяется схемой, хостом и портом. Можно задать название. Снимок содержит время, адреса страниц выборки, идентификаторы замечаний, группы дублей метатегов, сведения о полноте проверок и причинах пропусков. HTML страниц в историю проекта не записывается. Checkup не синхронизирует проекты между устройствами и не передаёт их разработчику.</p>
 <p>Можно хранить до 10 сайтов и до 10 последних снимков каждого сайта. При успешном сохранении одиннадцатого снимка самый старый заменяется. Снимок или весь проект с названием и историей можно удалить в «Моих проектах». Очистка данных сравнений текущего сайта также удаляет его проект. Пока вы не удалите проект, он сохраняется между сеансами Chrome при наличии данных расширения.</p>
@@ -198,6 +202,10 @@ locally to audit the selected page, with the network requests described below.</
   described above apply.</li>
 </ul>
 <h2>Storage and deletion</h2>
+<h3>Crawls, page snapshots and reports</h3>
+<p>If you enable crawl persistence, Checkup stores the source URL, queued and excluded URLs, results, metadata, counters and waiting times in <code>chrome.storage.local</code>. After a restart, reopen the same URL and select Resume. Reset the crawl or clear site comparisons to remove it. On a separate request, Checkup fetches a selected page again and reads up to 2 MiB. The side panel uses the tab ID, URL without query or fragment and language in session storage.</p>
+<p>For manual comparison, you can save up to ten local page snapshots per site including the path without query, date, title, description, H1, canonical, robots directives and element counts. Delete snapshots individually or clear the site’s comparison data. No scheduled background monitoring runs.</p>
+<p>Markdown, XLSX and printable reports for PDF are generated locally. Report data, contact details, theme color and logo pass through session storage and are removed from it when read by the print view. You may save branding in local extension storage until you remove it in Reports. Contact details and logos are displayed without masking. JSON backups include project names and audit history with unmasked page URLs. Import adds new sites only and does not start network requests. Keep downloaded files private.</p>
 <h3>My projects</h3>
 <p>At your request, Checkup saves projects in the extension’s <code>localStorage</code> in the current Chrome profile. A site is identified by scheme, host and port. You can give it a name. Each snapshot stores the timestamp, sampled page URLs, finding identifiers, duplicate metadata groups, coverage and reasons for skipped checks. Project history excludes page HTML. Checkup does not sync projects across devices or send them to the developer.</p>
 <p>You can keep up to 10 sites and the 10 latest snapshots per site. Successfully saving an eleventh snapshot replaces the oldest one. In My projects, delete a single snapshot or the entire project including its name and history. Clearing comparison data for the current site also removes its project. Projects persist across Chrome sessions until deleted or the extension’s storage is cleared.</p>
@@ -274,6 +282,10 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 <p>上述请求使用 <code>credentials: omit</code>，不带 Cookie，并且只检查与当前站点同源的网址。只有单独启动「重定向链」检查时才会跟随 HTTP 重定向。点击“加载预览图片”会请求网站图标和 Open Graph 图片，图片也可能来自第三方主机。网站或图片主机可看到您的 IP 地址及常规请求标头。请求不经过开发者的服务器。HTTP 连接未经加密。</p>
 <p>“修改前后对比”中的“重新检查”和“重新检查全部”按钮会再次读取当前页面，或仅请求相应检查所需的资源。请求遵循上述规则。</p>
 <h2>存储与删除</h2>
+<h3>抓取、页面快照与报告</h3>
+<p>启用保存后，扩展在 <code>chrome.storage.local</code> 中存储来源网址、队列、排除的网址、结果、元数据、计数和等待时间。重启后，请打开原网址并选择继续。重置抓取或清除网站比较数据即可删除。用户还可单独重新请求所选页面，最多读取 2 MiB。侧边栏在会话存储中使用标签页 ID、不含查询参数和片段的网址以及语言。</p>
+<p>每个网站最多可手动保存 10 个本地页面快照，包括不含参数的路径、日期、标题、描述、H1、规范网址、robots 指令和元素数量。可单独删除或清除网站比较数据。扩展不会在后台定时检查。</p>
+<p>Markdown、XLSX 和用于 PDF 的打印报告在本地生成。报告、联系方式、颜色和徽标通过会话存储传递，打印页面读取后即移除。用户可选择在扩展本地存储中保存品牌设置，直到在报告中删除。联系方式和徽标不作隐藏。JSON 备份包含项目名称和带有未隐藏页面网址的审核历史。导入只添加新网站，不发起网络请求。请妥善保管下载的文件。</p>
 <h3>我的项目</h3>
 <p>根据您的操作，Checkup 将项目保存在当前 Chrome 个人资料中扩展的 <code>localStorage</code> 内。网站按协议、主机和端口区分，可自行命名。快照包含时间、抽样页面网址、问题标识、重复元数据分组、检查覆盖情况和跳过原因。项目历史不保存网页 HTML。Checkup 不会跨设备同步项目，也不会将项目发送给开发者。</p>
 <p>最多保存 10 个网站，每个网站保留最近 10 个快照。成功保存第 11 个快照时会替换最早的快照。您可在“我的项目”中删除单个快照或整个项目（包括名称和历史）。清除当前网站的比较数据也会删除该项目。关闭 Chrome 后仍会保留项目，直到删除项目或清除扩展存储。</p>
