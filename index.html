@@ -23,7 +23,7 @@
 <main>
 <section id="ru" lang="ru">
 <h1>Политика конфиденциальности</h1>
-<p class="date">«Чекап сайта — SEO-проверка страницы» · Обновлено 14 декабря 2026 года</p>
+<p class="date">«Чекап сайта — SEO-проверка страницы» · Обновлено 21 декабря 2026 года</p>
 <p>У расширения нет собственного сервера для приёма отчётов, аналитики и трекеров.
 Адрес и содержимое проверяемой страницы не отправляются разработчику. Данные
 обрабатываются локально для аудита, с сетевыми обращениями, перечисленными ниже.</p>
@@ -50,8 +50,8 @@
 <p>При сохранении сравнения «Аудита сайта» Checkup локально записывает URL выборки, признак полноты проверки, названия полей с расхождениями и связанные URL, в том числе для ссылок на редиректы. Эта часть сравнения не хранит исходные номера телефонов. Входящие ссылки группируются по источнику, месту и цели в пределах выборки.</p>
 <p>В режиме «Для передачи» можно отдельно включить скрытие распознанных контактов при копировании и скачивании Markdown. Checkup локально заменяет телефоны, email и известные строки улиц из разметки метками в пределах одного текста. По умолчанию эта опция выключена. При полном экспорте она не применяется. Имена, города, индексы и нераспознанные контакты могут остаться. Перед передачей проверьте результат.</p>
 
-<p>В «Аудите сайта» можно вставить список URL или выбрать файл TXT или CSV до 128 КиБ. Checkup читает файл локально и берёт адреса из первой колонки CSV. Предпросмотр не запрашивает страницы. При запуске аудита расширение обращается к выбранным адресам того же источника (до 20). При сохранении сравнения URL выборки остаются в профиле Chrome.</p>
-<p>Чтобы заметить изменения в сохраняющихся расхождениях, Checkup может записать в исходный результат сравнения отпечатки названия организации, телефонов, адреса и URL. Это первые 128 бит SHA-256, вычисленные с учётом идентификатора организации, поля и его значения. Отпечатки позволяют сопоставлять данные и не гарантируют анонимности. Удалите исходный результат в «Аудите сайта», чтобы удалить и его отпечатки. Файл и отпечатки разработчику не передаются.</p>
+<p>В «Аудите сайта» можно вставить список URL или выбрать файл TXT или CSV до 128 КиБ. Checkup читает файл локально и берёт адреса из выбранного столбца CSV (по умолчанию первого). Разделитель определяется автоматически или задаётся вручную. Предпросмотр не запрашивает страницы. При запуске аудита расширение обращается к выбранным адресам того же источника (до 20). При сохранении сравнения URL выборки остаются в профиле Chrome.</p>
+<p>Для сравнения Checkup может сохранить в профиле Chrome сведения о наличии полей на каждой странице, отпечаток идентификатора организации и отпечатки её названия, телефонов, адреса и URL. Используются первые 128 бит SHA-256. Для отпечатка значения учитываются также идентификатор организации и название поля. Отпечатки позволяют сопоставлять записи и не гарантируют анонимности. Удалите исходный результат в «Аудите сайта», чтобы удалить эти данные. Файл и отпечатки разработчику не передаются.</p>
 <p>Для проверки «Готовность к ИИ-агентам» Checkup локально читает атрибуты toolname и tooldescription форм открытой страницы. Если Chrome предоставляет document.modelContext.getTools(), расширение проверяет имена и описания доступных инструментов WebMCP и базовую структуру их входных схем. Эта проверка не читает введённые значения полей, не отправляет формы и не запускает инструменты. В результат попадают счётчики, номера элементов и статусы. Имена, описания и схемы инструментов в отчёт не включаются.</p>
 <p>Только по кнопке проверки ARD расширение запрашивает /.well-known/ard.json и /.well-known/ai-catalog.json на текущем сайте. Markdown-отчёт содержит URL страницы и результаты проверок. Отчёт и промпты формируются локально. Checkup не отправляет их ИИ-сервисам. При копировании или скачивании действуют выбранные настройки экспорта.</p>
 
@@ -134,7 +134,7 @@
 </section>
 <section id="en" lang="en">
 <h1>Privacy policy</h1>
-<p class="date">Checkup — SEO Page Check · Updated December 14, 2026</p>
+<p class="date">Checkup — SEO Page Check · Updated December 21, 2026</p>
 <p>Checkup has no server that receives audit reports, analytics or tracking.
 The developer does not receive the checked page URL or content. Data is processed
 locally to audit the selected page, with the network requests described below.</p>
@@ -160,8 +160,8 @@ locally to audit the selected page, with the network requests described below.</
 <p>When you save a Site Audit comparison, Checkup locally records the sampled URLs, whether coverage was complete, the names of conflicting fields and related URLs, including links to redirects. This part of the comparison does not store raw phone numbers. Incoming links are grouped by source, location and destination within the sample.</p>
 <p>In sharing mode, you can separately enable contact masking when copying or downloading Markdown. Checkup locally replaces detected phone numbers, email addresses and known street lines from structured data with labels within each text. This option is off by default and does not apply to full exports. Names, cities, postal codes and unrecognized contacts may remain. Review the result before sharing.</p>
 
-<p>In Site Audit, you can paste URLs or select a TXT or CSV file up to 128 KiB. Checkup reads the file locally and uses the first CSV column. Previewing makes no page requests. Starting the audit requests up to 20 selected same-origin URLs. Saving a comparison keeps the sampled URLs in your Chrome profile.</p>
-<p>To detect changes in persistent discrepancies, Checkup may save fingerprints of the organization name, phone numbers, address and URL in the comparison baseline. Each fingerprint uses the first 128 bits of SHA-256 over an organization identifier, field and value. Fingerprints allow matching and do not guarantee anonymity. Delete the baseline in Site Audit to remove its fingerprints. Neither the file nor the fingerprints are sent to the developer.</p>
+<p>In Site Audit, you can paste URLs or select a TXT or CSV file up to 128 KiB. Checkup reads the file locally and uses the selected CSV column (the first by default). The delimiter is detected automatically or set manually. Previewing makes no page requests. Starting the audit requests up to 20 selected same-origin URLs. Saving a comparison keeps the sampled URLs in your Chrome profile.</p>
+<p>To compare results, Checkup may save field availability per page, a fingerprint of the organization identifier and fingerprints of its name, phone numbers, address and URL in your Chrome profile. Each fingerprint uses the first 128 bits of SHA-256. Value fingerprints also incorporate the organization identifier and field name. Fingerprints allow matching and do not guarantee anonymity. Delete the baseline in Site Audit to remove these records. Neither the file nor the fingerprints are sent to the developer.</p>
 <p>For AI agent readiness, Checkup reads the toolname and tooldescription attributes of forms on the open page locally. When Chrome provides document.modelContext.getTools(), Checkup inspects the names and descriptions of available WebMCP tools and the basic structure of their input schemas. This check does not read values entered in forms, submit forms or run tools. Results include counts, item numbers and statuses. Tool names, descriptions and schemas are omitted from the report.</p>
 <p>Only when you click the ARD check does Checkup request /.well-known/ard.json and /.well-known/ai-catalog.json from the current site. The Markdown report includes the page URL and check results. Checkup creates the report and prompts locally and does not send them to AI services. Your export settings apply when you copy or download them.</p>
 
@@ -240,7 +240,7 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 </section>
 <section id="zh-CN" lang="zh-CN">
 <h1>隐私政策</h1>
-<p class="date">Checkup 网页 SEO 检查 · 2026 年 12 月 14 日</p>
+<p class="date">Checkup 网页 SEO 检查 · 2026 年 12 月 21 日</p>
 <p>扩展在本地检查所选网页。开发者不接收报告、网页网址或内容，也不运营用于收集报告、跟踪或分析的服务器。</p>
 <h2>读取的数据</h2>
 <p>点击扩展图标或使用快捷键后，扩展通过临时权限 <code>activeTab</code> 读取当前网页的网址、HTML、文字、元数据、标题、图片、链接、JSON-LD、微数据和可用的加载指标。网页可能包含个人信息。扩展仅检查您选择的标签页。</p>
@@ -253,8 +253,8 @@ Feedback: <a href="https://t.me/SashaZaitsau" rel="noopener noreferrer">@SashaZa
 <p>保存网站审核对比时，Checkup 会在本地记录样本网址、检查是否完整、存在差异的字段名称和相关网址，包括指向重定向网址的链接。这部分对比数据不保存原始电话号码。入站链接按样本中的来源页、位置和目标网址分组。</p>
 <p>在分享模式下，复制或下载 Markdown 时可单独启用联系方式隐藏功能。Checkup 在本地将识别出的电话号码、电子邮箱和结构化数据中已知的街道地址替换为本文内的标签。此选项默认关闭，完整导出时不生效。姓名、城市、邮政编码和未识别的联系方式仍可能保留。分享前请检查结果。</p>
 
-<p>在网站审核中，您可以粘贴网址或选择不超过 128 KiB 的 TXT 或 CSV 文件。Checkup 在本地读取文件，仅从 CSV 第一列提取网址。预览时不会请求页面。启动审核后，扩展会请求最多 20 个选定的同源网址。保存对比基准时，所选网址将保存在 Chrome 个人资料中。</p>
-<p>为了识别持续存在的差异中发生的变化，Checkup 可能会在对比基准中保存组织名称、电话号码、地址和网址的指纹。指纹取组织标识符、字段及其值的 SHA-256 哈希的前 128 位。指纹可用于匹配数据，不能保证匿名性。在网站审核中删除对比基准即可一并删除其指纹。文件和指纹均不会发送给开发者。</p>
+<p>在网站审核中，您可以粘贴网址或选择不超过 128 KiB 的 TXT 或 CSV 文件。Checkup 在本地读取文件，从所选的 CSV 列（默认为第一列）提取网址。分隔符可自动识别或手动指定。预览时不会请求页面。启动审核后，扩展会请求最多 20 个选定的同源网址。保存对比基准时，所选网址将保存在 Chrome 个人资料中。</p>
+<p>为了对比结果，Checkup 可能会在 Chrome 个人资料中保存每个页面上各字段是否存在的信息、组织标识符的指纹，以及组织名称、电话号码、地址和网址的指纹。指纹取 SHA-256 哈希的前 128 位。计算字段值的指纹时还会使用组织标识符和字段名。指纹可用于匹配记录，不能保证匿名性。在网站审核中删除对比基准即可删除这些数据。文件和指纹均不会发送给开发者。</p>
 <p>检查 AI 智能体就绪度时，Checkup 在本地读取当前页面表单的 toolname 和 tooldescription 属性。如果 Chrome 提供 document.modelContext.getTools()，扩展会检查可用 WebMCP 工具的名称、描述及输入架构的基本结构。此检查不会读取用户填写的字段值、提交表单或运行工具。结果包含计数、项目编号和状态。报告不包含工具名称、描述或架构。</p>
 <p>只有点击 ARD 检查按钮时，扩展才会向当前网站请求 /.well-known/ard.json 和 /.well-known/ai-catalog.json。Markdown 报告包含页面网址和检查结果。报告和提示词均在本地生成，Checkup 不会将其发送给 AI 服务。复制或下载时会应用所选导出设置。</p>
 
